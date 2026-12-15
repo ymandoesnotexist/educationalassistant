@@ -49,7 +49,10 @@ function pickVoice() {
   return en.find(v => /Samantha|Google US English/i.test(v.name)) || en.find(v => /en[-_]US/i.test(v.lang)) || en[0] || null;
 }
 function unlockSpeech() { // phones only allow speech that starts from a tap
-  if (synth && !synth.speaking) synth.speak(new SpeechSynthesisUtterance(''));
+  if (!synth || synth.speaking) return;
+  const u = new SpeechSynthesisUtterance(' ');
+  u.volume = 0;
+  synth.speak(u);
 }
 function speak(text) {
   if (!text) return;
@@ -127,7 +130,7 @@ async function request(body, retried = false) {
   const res = await fetch('/api/analyze', { method: 'POST', headers, body: JSON.stringify(body) });
   const j = await res.json().catch(() => ({}));
   if (res.status === 401 && !retried) {
-    const entered = prompt('Access code (shown in the terminal running the app):');
+    const entered = prompt('Access code (the one you chose during setup, or shown in the terminal):');
     if (entered) {
       request.code = entered.trim();
       store.set(CODE_KEY, request.code);
@@ -175,6 +178,7 @@ function el(tag, className, text) {
   n.textContent = text;
   return n;
 }
+const VERDICT = { correct: ' ✓ Correct', partly: ' – Partly right', incorrect: ' ✗ Not quite' };
 const para = text => el('p', '', text);
 
 function render(page, spoken) {
@@ -182,6 +186,7 @@ function render(page, spoken) {
   $('answer').replaceChildren(...page.questions.map(q => {
     const box = el('div', 'q', '');
     box.append(el('div', 'text', [q.q_id, q.text].filter(Boolean).join('. ')), el('div', 'ans', q.answer));
+    if (q.student_answer) box.append(el('div', `mark ${q.verdict}`, `You wrote: ${q.student_answer}${VERDICT[q.verdict] || ''}`));
     if (q.explanation) box.append(el('div', '', q.explanation));
     if (q.confidence !== null && q.confidence < 0.6) box.append(el('div', 'unsure', 'Not sure about this one. Check it yourself.'));
     return box;

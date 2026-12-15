@@ -1,8 +1,35 @@
 # Page Reader
 
-Photograph a page. The app finds the questions on it, answers each one with a short explanation, and reads the answers aloud.
+An audio teacher for your iPhone. Take a photo of a page and listen: it answers each question out loud and explains why. If you already wrote an answer, it tells you whether you got it right, and what the right answer is if you didn't.
 
-It runs on your own computer with your own API key, or with a free model and no key at all. There are no packages to install.
+You use your own AI key, and there are free ones. It also works on Android and computers.
+
+## Set it up on your iPhone (no computer needed)
+
+GitHub only stores the code. To use it on a phone, the code has to run somewhere, so these steps put your own private copy on [Render](https://render.com), which has a free plan.
+
+1. **Get a free key.** Go to https://aistudio.google.com/apikey, sign in with Google, accept the terms, and copy your key.
+2. **Start your copy.** Tap this button and sign in or create a Render account:
+
+   [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ymandoesnotexist/educationalassistant)
+
+3. **Fill in the two boxes.**
+   - `GEMINI_API_KEY`: paste your key.
+   - `ACCESS_CODE`: make up a long password. It stops strangers from using your key. Don't leave it empty.
+4. **Open your app.** When Render finishes, open the address it gives you (it ends in `.onrender.com`) in Safari.
+5. **Add it to your home screen.** Tap Share, then **Add to Home Screen**.
+6. **Try it.** Open it, allow the camera, tap **Try sample**, and enter your access code.
+
+Good to know:
+
+- The free plan goes to sleep after 15 minutes without use, so the first load can take about a minute.
+- No sound? Turn up the volume and turn off Silent Mode.
+- To use a different AI service, open your app on Render, go to **Environment**, remove `GEMINI_API_KEY`, and add the line for your service from the table in Step 3 below. Ollama won't work here, because it runs on your own computer.
+- If you copied (forked) this repo and changed the code, edit the link behind the button so it points to your copy.
+
+**Never put your key in a GitHub file.** It belongs only in Render's settings, or in `.env` on your own computer.
+
+# Run it on a computer instead
 
 ## Step 1: Run the demo (no key needed)
 
@@ -117,19 +144,17 @@ You can also use any other OpenAI-compatible service that accepts images: set `P
 - **Live**: reads a page when you hold it still, then waits for you to turn the page. It turns itself off after 30 pages, or if a request fails.
 - **Forget pages**: Live skips questions it has already answered. This clears that list.
 
-## Use it on your phone (optional)
+## Use your computer's copy from your phone (advanced)
 
-Phone browsers only allow the camera over HTTPS. The simplest way is a tunnel:
+Phone browsers only allow the camera over HTTPS, so you need a tunnel:
 
 1. Put `ACCESS_CODE=some-long-code` in `.env` and restart.
 2. Run a tunnel to port 8787, for example `cloudflared tunnel --url http://localhost:8787`.
 3. Open the HTTPS address it prints, and enter your code when asked.
 
-Without a tunnel, set `HOST=0.0.0.0` and open `http://your-computer-ip:8787`. The live camera won't work that way, but **Choose photo** will.
-
 ## Privacy and safety
 
-- Your key stays in `.env` on your computer. It is never sent to the browser, and Git ignores the file. Never commit it.
+- Your key stays in Render's settings, or in `.env` on your computer. It is never sent to the browser.
 - Photos go to the service you choose, under its terms. Google uses free-tier Gemini content to improve its products. Use Ollama to keep photos on your computer.
 - By default only your own computer can use the app. Anywhere else needs the access code, because each request uses your key.
 
@@ -138,6 +163,7 @@ AI gets things wrong, so check anything important. This is a study aid: follow y
 ## How it's built
 
 ```
+render.yaml         setup for the Render button
 server.mjs          web server and access checks
 src/providers.mjs   prompt, AI services, reply parsing
 public/             the page itself (the only folder the browser can see)

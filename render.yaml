@@ -1,0 +1,17 @@
+# Lets people run their own copy on Render from the button in the README.
+services:
+  - type: web
+    name: page-reader
+    runtime: node
+    plan: free
+    buildCommand: node --version
+    startCommand: node server.mjs
+    healthCheckPath: /
+    autoDeployTrigger: "off"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEMINI_API_KEY # asked for during setup, never stored in the repo
+        sync: false
+      - key: ACCESS_CODE # asked for during setup: choose your own
+        sync: false

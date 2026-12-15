@@ -39,6 +39,7 @@ test('picks the provider from whichever key is set', () => {
   assert.equal(configFromEnv({}).provider, 'demo');
   assert.equal(configFromEnv({ ANTHROPIC_API_KEY: 'k' }).provider, 'anthropic');
   assert.equal(configFromEnv({ GEMINI_API_KEY: 'k' }).provider, 'gemini');
+  assert.equal(configFromEnv({ GEMINI_API_KEY: ' k\n' }).apiKey, 'k');
   assert.equal(configFromEnv({ PROVIDER: 'ollama', ANTHROPIC_API_KEY: 'k' }).provider, 'ollama');
   assert.equal(configFromEnv({ ANTHROPIC_API_KEY: 'k', CLAUDE_MODEL: 'm' }).model, 'm');
   assert.throws(() => configFromEnv({ PROVIDER: 'gemini' }), /GEMINI_API_KEY/);
@@ -55,10 +56,17 @@ test('reads JSON out of messy model replies', () => {
   assert.deepEqual(parseReply('{"spoken_text":"hi","questions":[null,{"confidence":7}]}').questions.map(q => q.confidence), [1]);
 });
 
+test('marks the student only when they wrote something', () => {
+  const marks = qs => parseReply(JSON.stringify({ questions: qs })).questions.map(q => q.verdict);
+  assert.deepEqual(marks([
+    { student_answer: '7', verdict: 'correct' }, { student_answer: '', verdict: 'correct' }, { student_answer: '7', verdict: 'great' }, {},
+  ]), ['correct', 'none', 'none', 'none']);
+});
+
 test('demo mode answers the sample and is honest about real photos', async t => {
   const port = await listen(t, createApp({ config: configFromEnv({}) }));
   const sample = JSON.parse((await analyze(port, { image: IMAGE, sample: true })).body);
-  assert.equal(sample.parsed.questions.length, 3);
+  assert.deepEqual(sample.parsed.questions.map(q => q.verdict), ['correct', 'incorrect', 'none']);
   const real = JSON.parse((await analyze(port, { image: IMAGE })).body);
   assert.equal(real.parsed.questions.length, 0);
   assert.match(real.parsed.spoken_text, /not read/);

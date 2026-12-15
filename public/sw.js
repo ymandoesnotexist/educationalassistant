@@ -1,5 +1,5 @@
 // Lets the page open when the server can't be reached. Reading a page always needs the server.
-const CACHE = 'page-reader-v2';
+const CACHE = 'page-reader-v3';
 const FILES = ['/', '/app.js', '/frames.js', '/manifest.webmanifest', '/icon.svg', '/sample-page.png'];
 
 self.addEventListener('install', e => {
