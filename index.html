@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page Reader</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icon.svg">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0b0c; color: #eaeaea;
+    font: 15px/1.4 -apple-system, system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom); }
+  video { width: 100%; max-height: 42vh; object-fit: cover; border-radius: 12px; background: #000; }
+  #status { margin: 8px 0; color: #9aa0a6; font-size: 13px; min-height: 1.2em; }
+  #answer { flex: 1; overflow: auto; white-space: pre-wrap; font-size: 16px; padding-bottom: 8px; }
+  footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0 4px; }
+  button { padding: 14px; border-radius: 12px; border: 0; font-size: 15px;
+    background: #1f1f22; color: #eaeaea; }
+  button.primary { background: #2f6fed; color: #fff; }
+  button:active { filter: brightness(1.2); }
+</style>
+</head>
+<body>
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="canvas" hidden></canvas>
+  <div id="status">starting…</div>
+  <div id="answer"></div>
+  <footer>
+    <button id="btn-capture" class="primary">Capture &amp; Read</button>
+    <button id="btn-live">Live: Off</button>
+    <button id="btn-repeat">Repeat</button>
+    <button id="btn-stop">Stop audio</button>
+    <button id="btn-camera">Start camera</button>
+    <button id="btn-clear">Clear ledger</button>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
