@@ -10,6 +10,7 @@ const LIVE_MAX_READS = 30;    // Live mode turns itself off after this many paid
 const SAME_PAGE = 0.5;        // similarity below this means the page was turned or moved away
 const HELD_STILL = 0.7;       // similarity above this, between two looks, means the page is steady
 const LIVE_CROP = 0.6;        // compare only the middle of the frame, where the text is
+const SPEECH_RATE = 0.68;     // 1 is the phone's normal speaking speed, lower is slower
 const MAX_EDGE = 1568;        // longest side of the photo sent to the model
 
 let busy = false;
@@ -65,7 +66,7 @@ function speak(text) {
     const u = new SpeechSynthesisUtterance(s.trim());
     if (voice) u.voice = voice;
     u.lang = voice?.lang || 'en-US';
-    u.rate = 0.88;
+    u.rate = SPEECH_RATE;
     synth.speak(u);
   }
 }

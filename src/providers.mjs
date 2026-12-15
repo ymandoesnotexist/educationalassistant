@@ -14,6 +14,7 @@ export const PROVIDERS = {
     keyEnv: 'GEMINI_API_KEY',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
     model: 'gemini-3.5-flash',
+    effort: 'low', // quicker replies
   },
   openrouter: {
     label: 'OpenRouter',
@@ -80,6 +81,9 @@ export function configFromEnv(source = process.env) {
     baseUrl: (env.BASE_URL || preset.baseUrl || '').replace(/\/+$/, ''),
     apiKey: (preset.keyEnv && env[preset.keyEnv]) || '',
   };
+  const effort = (env.EFFORT || preset.effort || '').toLowerCase();
+  if (effort && !['low', 'medium', 'high'].includes(effort)) throw new Error('EFFORT must be low, medium or high.');
+  if (effort) config.effort = effort;
   if (name === 'demo') return { ...config, model: '', baseUrl: '' };
   if (preset.keyEnv && !config.apiKey && name !== 'custom') throw new Error(`PROVIDER=${name} needs ${preset.keyEnv}.`);
   if (!config.baseUrl) throw new Error(`PROVIDER=${name} needs BASE_URL.`);
@@ -123,6 +127,7 @@ async function callOpenAICompatible(config, image, mimeType, text) {
     config.apiKey ? { authorization: `Bearer ${config.apiKey}` } : {},
     {
       model: config.model,
+      ...(config.effort && { reasoning_effort: config.effort }),
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         {

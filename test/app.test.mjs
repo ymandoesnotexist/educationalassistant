@@ -43,6 +43,8 @@ test('picks the provider from whichever key is set', () => {
   assert.equal(configFromEnv({ PROVIDER: 'ollama', ANTHROPIC_API_KEY: 'k' }).provider, 'ollama');
   assert.equal(configFromEnv({ ANTHROPIC_API_KEY: 'k', CLAUDE_MODEL: 'm' }).model, 'm');
   assert.throws(() => configFromEnv({ PROVIDER: 'gemini' }), /GEMINI_API_KEY/);
+  assert.equal(configFromEnv({ GEMINI_API_KEY: 'k', EFFORT: 'high' }).effort, 'high');
+  assert.throws(() => configFromEnv({ GEMINI_API_KEY: 'k', EFFORT: 'max' }), /EFFORT/);
   assert.throws(() => configFromEnv({ PROVIDER: 'nope' }), /Unknown PROVIDER/);
   assert.throws(() => configFromEnv({ PROVIDER: 'custom' }), /BASE_URL/);
 });
@@ -87,6 +89,7 @@ test('talks to OpenAI-compatible services in their format', async t => {
   assert.equal(out.parsed.page_id, 'p1');
   assert.equal(up.seen[0].url, '/chat/completions');
   assert.equal(up.seen[0].headers.authorization, 'Bearer k');
+  assert.equal(up.seen[0].body.reasoning_effort, 'low');
   assert.equal(up.seen[0].body.messages[1].content[1].image_url.url, `data:image/jpeg;base64,${IMAGE}`);
 });
 

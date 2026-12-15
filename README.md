@@ -25,6 +25,7 @@ Good to know:
 - The free plan goes to sleep after 15 minutes without use, so the first load can take about a minute.
 - No sound? Turn up the volume and turn off Silent Mode.
 - To use a different AI service, open your app on Render, go to **Environment**, remove `GEMINI_API_KEY`, and add the line for your service from the table in Step 3 below. Ollama won't work here, because it runs on your own computer.
+- Want better answers? In **Environment**, add `EFFORT` set to `medium` or `high` (slower), or `MODEL` set to a stronger Gemini model such as `gemini-3.8-flash` (may cost money, so check Google's pricing page first).
 - If you copied (forked) this repo and changed the code, edit the link behind the button so it points to your copy.
 
 **Never put your key in a GitHub file.** It belongs only in Render's settings, or in `.env` on your own computer.
