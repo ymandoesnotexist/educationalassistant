@@ -2,13 +2,34 @@
 
 An audio teacher for your iPhone. Take a photo of a page and listen: it answers each question out loud and explains why. If you already wrote an answer, it tells you whether you got it right, and what the right answer is if you didn't.
 
-You use your own AI key, and there are free ones. It also works on Android and computers.
+You use your own AI key. Free ones work, but **a premium model is strongly recommended** (see below). It also works on Android and computers.
+
+## Recommended: use a premium AI model
+
+The app is only as good as the AI behind it. Free models are fine for trying it out. For real studying, connect a paid one with your own API key.
+
+| | Free models | Premium models |
+| --- | --- | --- |
+| Getting answers right | More mistakes, especially on hard questions | Generally much better |
+| Handwriting, diagrams and messy pages | Often struggle | Generally much better |
+| Limits | Can run out partway through studying | Much higher |
+| Cost | Free | You pay the AI company for what you use |
+
+Good choices:
+
+- **Claude:** add `ANTHROPIC_API_KEY`. That's all: the app already picks a strong model.
+- **Gemini, paid:** turn on billing for your Gemini key, then add `MODEL` set to a stronger model, such as `gemini-4-argon` (most capable) or `gemini-3.8-flash`.
+- **Any other premium service** that is OpenAI-compatible and accepts images: add `PROVIDER` set to `custom`, plus `BASE_URL`, `API_KEY` and `MODEL`.
+
+**Where to add these:** on Render, open your app and go to **Environment**. On a computer, put them in your `.env` file (Step 3 below).
+
+Check the company's prices first, and set a spending limit if it offers one. An AI subscription, such as Claude Pro, usually doesn't include API use. Even premium models make mistakes, so check anything important.
 
 ## Set it up on your iPhone (no computer needed)
 
 GitHub only stores the code. To use it on a phone, the code has to run somewhere, so these steps put your own private copy on [Render](https://render.com), which has a free plan.
 
-1. **Get a free key.** Go to https://aistudio.google.com/apikey, sign in with Google, accept the terms, and copy your key.
+1. **Get a key.** This setup starts with Gemini, because you can try it for free and upgrade later. Go to https://aistudio.google.com/apikey, sign in with Google, accept the terms, and copy your key.
 2. **Start your copy.** Tap this button and sign in or create a Render account:
 
    [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ymandoesnotexist/educationalassistant)
@@ -25,7 +46,7 @@ Good to know:
 - The free plan goes to sleep after 15 minutes without use, so the first load can take about a minute.
 - No sound? Turn up the volume and turn off Silent Mode.
 - To use a different AI service, open your app on Render, go to **Environment**, remove `GEMINI_API_KEY`, and add the line for your service from the table in Step 3 below. Ollama won't work here, because it runs on your own computer.
-- Want better answers? In **Environment**, add `EFFORT` set to `medium` or `high` (slower), or `MODEL` set to a stronger Gemini model such as `gemini-3.8-flash` (may cost money, so check Google's pricing page first).
+- Want better answers? Switch to a [premium model](#recommended-use-a-premium-ai-model). With Gemini, you can also add `EFFORT` set to `medium` or `high`, which is slower but can be more accurate.
 - If you copied (forked) this repo and changed the code, edit the link behind the button so it points to your copy.
 
 **Never put your key in a GitHub file.** It belongs only in Render's settings, or in `.env` on your own computer.
@@ -55,7 +76,13 @@ cd educationalassistant
 
 An API key is like a password that lets this app use an AI service. Everyone gets their own. Don't use keys you find posted online: they belong to someone else. You only need **one** of these.
 
-### Gemini (easiest free option)
+### Claude (recommended, paid)
+
+1. Create an account at https://platform.claude.com
+2. Add credits at https://platform.claude.com/settings/billing. This is separate from a Claude subscription.
+3. Create a key at https://platform.claude.com/keys/api-keys and copy it right away.
+
+### Gemini (easiest to try for free, with paid upgrades)
 
 1. Go to https://aistudio.google.com/apikey and sign in with a Google account.
 2. Accept the terms. Google may create a first key for you. If not, click **Create API key**.
@@ -79,12 +106,6 @@ This runs the AI on your own computer, so photos never leave it. It needs about 
 2. In a terminal, run `ollama pull qwen3-vl:8b`
 
 On a slower computer, use `qwen3-vl:2b` (about 2 GB, but it makes more mistakes).
-
-### Claude (paid)
-
-1. Create an account at https://platform.claude.com
-2. Add credits at https://platform.claude.com/settings/billing. This is separate from a Claude subscription.
-3. Create a key at https://platform.claude.com/keys/api-keys and copy it right away.
 
 ## Step 3: Put your key in the `.env` file
 
