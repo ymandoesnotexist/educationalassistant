@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page Reader</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: #0b0b0c; color: #eaeaea;
+    font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; max-width: 720px; margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 8px) 12px env(safe-area-inset-bottom); }
+  #mode { margin: 0 0 8px; color: #9aa0a6; font-size: 13px; }
+  #mode.demo { color: #f3c969; }
+  video, #shot { width: 100%; height: 34vh; border-radius: 12px; background: #000; flex: none; }
+  video { object-fit: cover; }
+  #shot { object-fit: contain; }
+  #status { margin: 8px 0; color: #b4bac0; font-size: 13px; min-height: 1.45em; }
+  #answer { flex: 1; min-height: 0; overflow: auto; font-size: 16px; padding-bottom: 8px; overflow-wrap: anywhere; }
+  #answer p { margin: 0 0 10px; }
+  .q { padding: 12px; margin-bottom: 8px; border-radius: 12px; background: #17171a; }
+  .q .text { color: #b4bac0; }
+  .q .ans { font-weight: 600; margin: 4px 0; white-space: pre-wrap; }
+  .q .unsure { color: #f3c969; font-size: 13px; }
+  footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 0; }
+  button { padding: 13px 6px; border-radius: 12px; border: 0; font: inherit; background: #26262a; color: #eaeaea; cursor: pointer; }
+  button.primary { grid-column: 1 / -1; background: #2f6fed; color: #fff; font-weight: 600; }
+  button[aria-pressed="true"] { background: #1d4d2f; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <p id="mode"></p>
+  <video id="cam" playsinline muted autoplay aria-label="Camera preview"></video>
+  <img id="shot" alt="The page being read" hidden>
+  <canvas id="canvas" hidden></canvas>
+  <div id="status" role="status">Starting…</div>
+  <div id="answer"></div>
+  <footer>
+    <button id="btn-capture" class="primary">Capture &amp; Read</button>
+    <button id="btn-upload">Choose photo</button>
+    <button id="btn-sample">Try sample</button>
+    <button id="btn-live" aria-pressed="false">Live: Off</button>
+    <button id="btn-repeat">Repeat</button>
+    <button id="btn-stop">Stop audio</button>
+    <button id="btn-clear">Forget pages</button>
+  </footer>
+  <input id="file" type="file" accept="image/*" hidden>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "educationalassistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Photograph a page, get its questions answered and read aloud. Bring your own API key, or run a free local model.",
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
